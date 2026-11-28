@@ -120,15 +120,22 @@ function tFill(template, vars) {
 
 
 function getLang() { return LANG; }
+function applyLangAttr() {
+  if (typeof document !== 'undefined' && document.documentElement) {
+    document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : (LANG === 'fr' ? 'fr-CA' : 'en');
+  }
+}
 function setLang(lang) {
   if (lang !== 'pt' && lang !== 'en' && lang !== 'fr') return;
   LANG = lang;
+  applyLangAttr();
   try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
   if (typeof render === 'function') render();
   applyI18nToDOM();
 }
 function initLang() {
   LANG = detectDefaultLang();
+  applyLangAttr();
 }
 
 function applyI18nToDOM() {
@@ -1585,3 +1592,7 @@ Object.assign(TRANSLATIONS.fr, {
 Object.assign(TRANSLATIONS.pt, {
   "Watch yourself grow": "Acompanhe seu progresso",
 });
+
+
+Object.assign(TRANSLATIONS.pt, { "Skip to content": "Ir para o conteúdo" });
+Object.assign(TRANSLATIONS.fr, { "Skip to content": "Aller au contenu" });

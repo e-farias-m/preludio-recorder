@@ -2584,10 +2584,10 @@ button:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2
 .btn-speed {
   width: 32px;
   height: 32px;
-  border: 2px solid #524F70;
+  border: 2px solid var(--border);
   border-radius: 50%;
   background: transparent;
-  color: #E0DDFF;
+  color: var(--accent-warm);
   font-size: 18px;
   font-weight: bold;
   cursor: pointer;
@@ -2598,7 +2598,7 @@ button:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2
 }
 
 .btn-speed:disabled { opacity: 0.35; cursor: default; }
-.btn-speed:hover:not(:disabled) { background: #524F70; }
+.btn-speed:hover:not(:disabled) { background: var(--bg-highlight); }
 
 .song-speed-label {
   min-width: 44px;
@@ -3201,4 +3201,25 @@ button:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2
 @media (max-width: 420px) {
   #app { padding: 12px; }
   .action-bar, .app-version { padding-left: 12px; padding-right: 12px; }
+}
+
+
+/* ── ACCESSIBILITY PARITY ───────────────────────────────────────────────── */
+:focus-visible { outline: 3px solid var(--accent-warm); outline-offset: 2px; border-radius: 6px; }
+main#app:focus { outline: none; }
+.skip-link {
+  position: absolute; left: -9999px; top: 10px;
+  z-index: 1000; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface); color: var(--text-primary);
+  font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { left: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
