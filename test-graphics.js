@@ -135,7 +135,7 @@ for (const id of INSTRUMENT_ORDER) {
   }
 
   const b3 = Graphics.staffSVG({ pos: -3, clef: 'treble', accentColor: '#F2C24E', width: 130 });
-  const ledgerYs = [...b3.matchAll(/<line x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="[\d.]+" stroke="#524F70" stroke-width="1.5"\/>/g)]
+  const ledgerYs = [...b3.matchAll(/<line x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="[\d.]+" stroke="(?:#524F70|var\(--dg-ink-dim\))" stroke-width="1.5"\/>/g)]
     .map(m => Number(m[1]));
   const below = ledgerYs.filter(y => y > 140).sort((a, b) => a - b);
   check(JSON.stringify(below) === JSON.stringify([156]),

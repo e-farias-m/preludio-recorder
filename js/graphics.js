@@ -134,7 +134,7 @@ const Graphics = (() => {
     const noteX = (STAFF_LEFT_X + STAFF_RIGHT_X) / 2 + 8;
     const noteY = yForPos(pos);
     const stemUp = pos <= 4;
-    const lineColor = '#524F70';
+    const lineColor = 'var(--dg-ink-dim)';
     const renderH = width * (220 / 130);
 
     let svg = `<svg viewBox="0 0 130 220" width="${width}" height="${renderH}" xmlns="http://www.w3.org/2000/svg">`;
@@ -494,20 +494,20 @@ const Graphics = (() => {
     let svg = `<svg viewBox="0 0 130 230" width="${size}" height="${size * 230 / 130}" xmlns="http://www.w3.org/2000/svg">`;
 
     // Mouthpiece notch
-    svg += `<path d="M ${cx - 14} ${tubeTop} Q ${cx} ${tubeTop - 10} ${cx + 14} ${tubeTop} L ${cx + 15} ${tubeTop + 14} L ${cx - 15} ${tubeTop + 14} Z" fill="#3A3868" stroke="#524F70" stroke-width="1.5"/>`;
+    svg += `<path d="M ${cx - 14} ${tubeTop} Q ${cx} ${tubeTop - 10} ${cx + 14} ${tubeTop} L ${cx + 15} ${tubeTop + 14} L ${cx - 15} ${tubeTop + 14} Z" fill="var(--dg-housing-edge)" stroke="var(--dg-ink-dim)" stroke-width="1.5"/>`;
 
     // Tube body
-    svg += `<rect x="${cx - tubeW/2}" y="${tubeTop + 12}" width="${tubeW}" height="${tubeBottom - tubeTop - 12}" rx="10" fill="#21204A" stroke="#3A3868" stroke-width="1.5"/>`;
+    svg += `<rect x="${cx - tubeW/2}" y="${tubeTop + 12}" width="${tubeW}" height="${tubeBottom - tubeTop - 12}" rx="10" fill="var(--dg-housing)" stroke="var(--dg-housing-edge)" stroke-width="1.5"/>`;
 
     // Joint lines (decorative, suggests head/body/foot joints)
-    svg += `<line x1="${cx - tubeW/2}" y1="70" x2="${cx + tubeW/2}" y2="70" stroke="#3A3868" stroke-width="1.5"/>`;
-    svg += `<line x1="${cx - tubeW/2}" y1="188" x2="${cx + tubeW/2}" y2="188" stroke="#3A3868" stroke-width="1.5"/>`;
+    svg += `<line x1="${cx - tubeW/2}" y1="70" x2="${cx + tubeW/2}" y2="70" stroke="var(--dg-housing-edge)" stroke-width="1.5"/>`;
+    svg += `<line x1="${cx - tubeW/2}" y1="188" x2="${cx + tubeW/2}" y2="188" stroke="var(--dg-housing-edge)" stroke-width="1.5"/>`;
 
     // Thumb hole (back) — offset left with dashed connector + label
     const thumbY = 46;
-    svg += `<line x1="${cx - tubeW/2 - 2}" y1="${thumbY}" x2="${cx - tubeW/2 - 22}" y2="${thumbY}" stroke="#524F70" stroke-width="1" stroke-dasharray="2,2"/>`;
-    svg += `<circle cx="${cx - tubeW/2 - 28}" cy="${thumbY}" r="9" fill="${thumb ? accentColor : '#161530'}" stroke="${accentColor}" stroke-width="2"/>`;
-    svg += `<text x="${cx - tubeW/2 - 28}" y="${thumbY + 24}" font-size="9" fill="#8986A8" text-anchor="middle" font-weight="600">TH</text>`;
+    svg += `<line x1="${cx - tubeW/2 - 2}" y1="${thumbY}" x2="${cx - tubeW/2 - 22}" y2="${thumbY}" stroke="var(--dg-ink-dim)" stroke-width="1" stroke-dasharray="2,2"/>`;
+    svg += `<circle cx="${cx - tubeW/2 - 28}" cy="${thumbY}" r="9" fill="${thumb ? accentColor : 'var(--dg-housing)'}" stroke="${accentColor}" stroke-width="2"/>`;
+    svg += `<text x="${cx - tubeW/2 - 28}" y="${thumbY + 24}" font-size="9" fill="var(--dg-ink-dim)" text-anchor="middle" font-weight="600">TH</text>`;
 
     // Finger holes 1-7 down the front. Holes 6 and 7 may be split (double)
     // holes on alto/bass recorders: left sub-hole ~60% size, right ~35%.
@@ -523,10 +523,10 @@ const Graphics = (() => {
         const rightR = r * 0.35;
         const leftX = cx - 5;
         const rightX = cx + 5;
-        svg += `<circle cx="${leftX}" cy="${y}" r="${leftR}" fill="${leftFilled ? accentColor : '#161530'}" stroke="${accentColor}" stroke-width="2"/>`;
-        svg += `<circle cx="${rightX}" cy="${y}" r="${rightR}" fill="${rightFilled ? accentColor : '#161530'}" stroke="${accentColor}" stroke-width="2"/>`;
+        svg += `<circle cx="${leftX}" cy="${y}" r="${leftR}" fill="${leftFilled ? accentColor : 'var(--dg-housing)'}" stroke="${accentColor}" stroke-width="2"/>`;
+        svg += `<circle cx="${rightX}" cy="${y}" r="${rightR}" fill="${rightFilled ? accentColor : 'var(--dg-housing)'}" stroke="${accentColor}" stroke-width="2"/>`;
       } else {
-        svg += `<circle cx="${cx}" cy="${y}" r="${r}" fill="${covered ? accentColor : '#161530'}" stroke="${accentColor}" stroke-width="2"/>`;
+        svg += `<circle cx="${cx}" cy="${y}" r="${r}" fill="${covered ? accentColor : 'var(--dg-housing)'}" stroke="${accentColor}" stroke-width="2"/>`;
       }
     });
 
@@ -544,17 +544,17 @@ const Graphics = (() => {
     let svg = `<svg viewBox="0 0 130 200" width="${size}" height="${size * 200 / 130}" xmlns="http://www.w3.org/2000/svg">`;
 
     // Connecting leadpipe hint
-    svg += `<line x1="10" y1="${casingTop + 14}" x2="120" y2="${casingTop + 14}" stroke="#3A3868" stroke-width="6" stroke-linecap="round"/>`;
+    svg += `<line x1="10" y1="${casingTop + 14}" x2="120" y2="${casingTop + 14}" stroke="var(--dg-housing-edge)" stroke-width="6" stroke-linecap="round"/>`;
 
     positions.forEach((pressed, i) => {
       const x = casingX[i];
       // Casing
-      svg += `<rect x="${x - casingW/2}" y="${casingTop}" width="${casingW}" height="${casingH}" rx="13" fill="#21204A" stroke="#3A3868" stroke-width="1.5"/>`;
+      svg += `<rect x="${x - casingW/2}" y="${casingTop}" width="${casingW}" height="${casingH}" rx="13" fill="var(--dg-housing)" stroke="var(--dg-housing-edge)" stroke-width="1.5"/>`;
       // Button (moves down + fills when pressed)
       const buttonY = pressed ? casingTop + 30 : casingTop + 8;
-      svg += `<circle cx="${x}" cy="${buttonY}" r="13" fill="${pressed ? accentColor : '#161530'}" stroke="${accentColor}" stroke-width="2.5"/>`;
+      svg += `<circle cx="${x}" cy="${buttonY}" r="13" fill="${pressed ? accentColor : 'var(--dg-housing)'}" stroke="${accentColor}" stroke-width="2.5"/>`;
       // Valve number label
-      svg += `<text x="${x}" y="${casingTop + casingH + 22}" font-size="13" font-weight="700" fill="#8986A8" text-anchor="middle">${i + 1}</text>`;
+      svg += `<text x="${x}" y="${casingTop + casingH + 22}" font-size="13" font-weight="700" fill="var(--dg-ink-dim)" text-anchor="middle">${i + 1}</text>`;
     });
 
     svg += `</svg>`;
@@ -574,33 +574,33 @@ const Graphics = (() => {
     let svg = `<svg viewBox="0 0 130 230" width="${size}" height="${size * 230 / 130}" xmlns="http://www.w3.org/2000/svg">`;
 
     // Mouthpiece notch
-    svg += `<path d="M ${cx - 14} ${tubeTop} Q ${cx} ${tubeTop - 10} ${cx + 14} ${tubeTop} L ${cx + 15} ${tubeTop + 14} L ${cx - 15} ${tubeTop + 14} Z" fill="#3A3868" stroke="#524F70" stroke-width="1.5"/>`;
+    svg += `<path d="M ${cx - 14} ${tubeTop} Q ${cx} ${tubeTop - 10} ${cx + 14} ${tubeTop} L ${cx + 15} ${tubeTop + 14} L ${cx - 15} ${tubeTop + 14} Z" fill="var(--dg-housing-edge)" stroke="var(--dg-ink-dim)" stroke-width="1.5"/>`;
 
     // Tube body
-    svg += `<rect x="${cx - tubeW/2}" y="${tubeTop + 12}" width="${tubeW}" height="${tubeBottom - tubeTop - 12}" rx="10" fill="#21204A" stroke="#3A3868" stroke-width="1.5"/>`;
+    svg += `<rect x="${cx - tubeW/2}" y="${tubeTop + 12}" width="${tubeW}" height="${tubeBottom - tubeTop - 12}" rx="10" fill="var(--dg-housing)" stroke="var(--dg-housing-edge)" stroke-width="1.5"/>`;
 
     // Joint lines (decorative, suggests upper/middle/lower joint)
-    svg += `<line x1="${cx - tubeW/2}" y1="70" x2="${cx + tubeW/2}" y2="70" stroke="#3A3868" stroke-width="1.5"/>`;
-    svg += `<line x1="${cx - tubeW/2}" y1="188" x2="${cx + tubeW/2}" y2="188" stroke="#3A3868" stroke-width="1.5"/>`;
+    svg += `<line x1="${cx - tubeW/2}" y1="70" x2="${cx + tubeW/2}" y2="70" stroke="var(--dg-housing-edge)" stroke-width="1.5"/>`;
+    svg += `<line x1="${cx - tubeW/2}" y1="188" x2="${cx + tubeW/2}" y2="188" stroke="var(--dg-housing-edge)" stroke-width="1.5"/>`;
 
     // Extra key (register / octave) — small filled circle above LH1
     if (extra !== undefined) {
       const exY = keyYs[0] - 30;
-      svg += `<circle cx="${cx}" cy="${exY}" r="6" fill="${extra ? accentColor : '#161530'}" stroke="${accentColor}" stroke-width="2"/>`;
-      svg += `<text x="${cx}" y="${exY + 20}" font-size="8" fill="#8986A8" text-anchor="middle" font-weight="600">R</text>`;
+      svg += `<circle cx="${cx}" cy="${exY}" r="6" fill="${extra ? accentColor : 'var(--dg-housing)'}" stroke="${accentColor}" stroke-width="2"/>`;
+      svg += `<text x="${cx}" y="${exY + 20}" font-size="8" fill="var(--dg-ink-dim)" text-anchor="middle" font-weight="600">R</text>`;
     }
 
     // Thumb key (offset left of tube — same layout as recorder)
     const thumbY = 46;
-    svg += `<line x1="${cx - tubeW/2 - 2}" y1="${thumbY}" x2="${cx - tubeW/2 - 22}" y2="${thumbY}" stroke="#524F70" stroke-width="1" stroke-dasharray="2,2"/>`;
-    svg += `<circle cx="${cx - tubeW/2 - 28}" cy="${thumbY}" r="9" fill="${thumb ? accentColor : '#161530'}" stroke="${accentColor}" stroke-width="2"/>`;
-    svg += `<text x="${cx - tubeW/2 - 28}" y="${thumbY + 24}" font-size="9" fill="#8986A8" text-anchor="middle" font-weight="600">TH</text>`;
+    svg += `<line x1="${cx - tubeW/2 - 2}" y1="${thumbY}" x2="${cx - tubeW/2 - 22}" y2="${thumbY}" stroke="var(--dg-ink-dim)" stroke-width="1" stroke-dasharray="2,2"/>`;
+    svg += `<circle cx="${cx - tubeW/2 - 28}" cy="${thumbY}" r="9" fill="${thumb ? accentColor : 'var(--dg-housing)'}" stroke="${accentColor}" stroke-width="2"/>`;
+    svg += `<text x="${cx - tubeW/2 - 28}" y="${thumbY + 24}" font-size="9" fill="var(--dg-ink-dim)" text-anchor="middle" font-weight="600">TH</text>`;
 
     // Finger keys 1-7 down the tube — circles for key pads
     allKeys.forEach((pressed, i) => {
       const y = keyYs[i];
       const r = i < 3 ? 9 : 7.5;
-      svg += `<circle cx="${cx}" cy="${y}" r="${r}" fill="${pressed ? accentColor : '#161530'}" stroke="${accentColor}" stroke-width="2.5"/>`;
+      svg += `<circle cx="${cx}" cy="${y}" r="${r}" fill="${pressed ? accentColor : 'var(--dg-housing)'}" stroke="${accentColor}" stroke-width="2.5"/>`;
     });
 
     svg += `</svg>`;
@@ -620,7 +620,7 @@ const Graphics = (() => {
     let svg = `<svg viewBox="0 0 130 100" width="${size}" height="${size * 100 / 130}" xmlns="http://www.w3.org/2000/svg">`;
 
     // Slide tube
-    svg += `<line x1="${tubeLeft}" y1="${tubeY}" x2="${tubeRight}" y2="${tubeY}" stroke="#524F70" stroke-width="4" stroke-linecap="round"/>`;
+    svg += `<line x1="${tubeLeft}" y1="${tubeY}" x2="${tubeRight}" y2="${tubeY}" stroke="var(--dg-ink-dim)" stroke-width="4" stroke-linecap="round"/>`;
     // Inner slide (extends out to current position)
     const slideEnd = posStart + (position - 1) * posSpacing;
     svg += `<line x1="${tubeLeft}" y1="${tubeY}" x2="${slideEnd}" y2="${tubeY}" stroke="${accentColor}" stroke-width="6" stroke-linecap="round"/>`;
@@ -629,19 +629,19 @@ const Graphics = (() => {
     for (let i = 1; i <= posCount; i++) {
       const x = posStart + (i - 1) * posSpacing;
       const isActive = i === position;
-      const dotColor = isActive ? accentColor : '#3A3868';
+      const dotColor = isActive ? accentColor : 'var(--dg-housing-edge)';
       svg += `<circle cx="${x}" cy="${tubeY}" r="${isActive ? 5 : 3.5}" fill="${dotColor}" stroke="${isActive ? accentColor : 'none'}" stroke-width="2"/>`;
-      svg += `<text x="${x}" y="${tubeY + 20}" font-size="10" font-weight="${isActive ? '800' : '500'}" fill="${isActive ? accentColor : '#524F70'}" text-anchor="middle">${i}</text>`;
+      svg += `<text x="${x}" y="${tubeY + 20}" font-size="10" font-weight="${isActive ? '800' : '500'}" fill="${isActive ? accentColor : 'var(--dg-ink-dim)'}" text-anchor="middle">${i}</text>`;
     }
 
     // Mouthpiece hint
-    svg += `<rect x="${tubeLeft - 8}" y="${tubeY - 3}" width="8" height="6" rx="3" fill="#3A3868"/>`;
+    svg += `<rect x="${tubeLeft - 8}" y="${tubeY - 3}" width="8" height="6" rx="3" fill="var(--dg-housing-edge)"/>`;
 
     // Bell hint
-    svg += `<path d="M${tubeRight} ${tubeY - 8} Q${tubeRight + 12} ${tubeY} ${tubeRight} ${tubeY + 8}" stroke="#524F70" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    svg += `<path d="M${tubeRight} ${tubeY - 8} Q${tubeRight + 12} ${tubeY} ${tubeRight} ${tubeY + 8}" stroke="var(--dg-ink-dim)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
 
     // Label
-    svg += `<text x="65" y="${tubeY + 42}" font-size="9" font-weight="600" fill="#8986A8" text-anchor="middle" letter-spacing="0.15em">POSITION</text>`;
+    svg += `<text x="65" y="${tubeY + 42}" font-size="9" font-weight="600" fill="var(--dg-ink-dim)" text-anchor="middle" letter-spacing="0.15em">POSITION</text>`;
 
     svg += `</svg>`;
     return svg;

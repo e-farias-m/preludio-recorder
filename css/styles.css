@@ -67,13 +67,13 @@
 
 /* ── LIGHT THEME ────────────────────────────────────────────────────────── */
 [data-theme="light"] {
-  --bg-deep:      #F5F4FB;
-  --bg-surface:   #FFFFFF;
-  --bg-elevated:  #F0EFF7;
+  --bg-deep:      #F5F1EB;
+  --bg-surface:   #FFFDF9;
+  --bg-elevated:  #FFFFFF;
   --bg-card:      #FFFFFF;
-  --bg-highlight: #E7E5F3;
+  --bg-highlight: #DFF3ED;
 
-  --accent-warm:  #15917C;
+  --accent-warm:  #0F766E;
   --accent-warm2: #47D4A8;
   --accent-cool:  #5A44D0;
   --success:      #14713F;
@@ -81,23 +81,23 @@
   --gold:         #9A6E08;
   --gold-dim:     #7A5A14;
 
-  --text-primary: #1C1A33;
-  --text-muted:   #5E5A80;
-  --text-faint:   #8E8AB0;
+  --text-primary: #2D3748;
+  --text-muted:   #5A6678;
+  --text-faint:   #8A94A3;
 
-  --border:       #DCDAEA;
-  --border-focus: #15917C;
+  --border:       #E2D9CC;
+  --border-focus: #0F766E;
 
-  --shadow-card: 0 4px 20px rgba(28,26,51,0.10);
-  --shadow-glow: 0 0 20px rgba(21, 145, 124, 0.22);
+  --shadow-card: 0 4px 18px rgba(45,55,72,0.08);
+  --shadow-glow: 0 0 18px rgba(15,118,110,0.18);
 
   --diagram-stage:        #FFFFFF;
-  --diagram-stage-border: #D8D5EC;
+  --diagram-stage-border: #E2D9CC;
 
-  --dg-ink:          #1C1A33;
-  --dg-ink-dim:      #6B6790;
-  --dg-housing:      #EAE8F6;
-  --dg-housing-edge: #B4B0D6;
+  --dg-ink:          #2D3748;
+  --dg-ink-dim:      #5A6678;
+  --dg-housing:      #F5F1EB;
+  --dg-housing-edge: #E2D9CC;
   --dg-open:         #FFFFFF;
 
   /* Darker accents keep ~3:1+ contrast on white panels */
@@ -112,8 +112,8 @@
   --accent-euphonium:      #8F7A16;
   --accent-tuba:           #A9742A;
 
-  --mastery-new:       #5E5A80;
-  --mastery-learning:  #15917C;
+  --mastery-new:       #5A6678;
+  --mastery-learning:  #0F766E;
   --mastery-practiced: #5A44D0;
   --mastery-mastered:  #14713F;
 }
@@ -125,7 +125,7 @@ html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 
 body {
   overscroll-behavior: none;
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   background: var(--bg-deep);
   color: var(--text-primary);
   min-height: 100dvh;

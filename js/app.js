@@ -27,7 +27,7 @@ function applyTheme(theme) {
   if (typeof document !== 'undefined' && document.documentElement) {
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector && document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#F5F4FB' : '#0E0D1C');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#F5F1EB' : '#0E0D1C');
   }
 }
 function setTheme(theme) { try { LS.setItem(THEME_KEY, theme); } catch (e) {} applyTheme(theme); }
@@ -66,7 +66,7 @@ const APP = {
   recordingUrl: null,
 };
 
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 const STORAGE_KEY = 'preludioRecorderProgress';
 const NAME_KEY = 'preludioRecorderName';
 const INSTRUMENT_KEY = 'preludioRecorderInstrument';
@@ -790,7 +790,7 @@ function getMasteryLevel(correctCount) {
 }
 
 function getMasteryColor(level) {
-  return { new: '#524F70', learning: '#47D4A8', practiced: '#8B7BFF', mastered: '#4FD98A' }[level] || '#524F70';
+  return { new: 'var(--mastery-new)', learning: 'var(--mastery-learning)', practiced: 'var(--mastery-practiced)', mastered: 'var(--mastery-mastered)' }[level] || 'var(--mastery-new)';
 }
 
 function getMasteryLabel(level) {
@@ -979,7 +979,7 @@ function showTranslationEditor() {
         <button class="btn-icon" data-action="close-translation-editor" style="background:none;border:none;cursor:pointer;font-size:24px;">✕</button>
       </div>
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">${t('One translation per line: English = Translated. Leave empty to use default.')}</p>
-      <textarea id="translation-editor-textarea" style="width:100%;min-height:300px;font-family:monospace;font-size:12px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" placeholder="English = Translated"></textarea>
+      <textarea id="translation-editor-textarea" style="width:100%;min-height:300px;font-family:monospace;font-size:12px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg-surface);color:var(--text-primary);" placeholder="English = Translated"></textarea>
       <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end;">
         <button class="btn btn-secondary" data-action="clear-translations">${t('Reset')}</button>
         <button class="btn btn-primary" data-action="save-translations">${t('Save')}</button>
@@ -1862,7 +1862,7 @@ function renderLookupScreen() {
     const cls = 'lookup-card'
       + (l.id === selected.id ? ' lookup-card-active' : '')
       + (learned ? '' : ' lookup-card-locked');
-    const svg = Graphics.fingeringSVG(inst.fingeringType, l.fingeringState, learned ? inst.accentColor : '#6b6b7d', 46, inst.splitHoles || [], l.splitHoleState || {});
+    const svg = Graphics.fingeringSVG(inst.fingeringType, l.fingeringState, learned ? inst.accentColor : 'var(--dg-ink-dim)', 46, inst.splitHoles || [], l.splitHoleState || {});
     return `
       <button class="${cls}" data-action="lookup-select" data-id="${l.id}" aria-label="${escapeHtml(t(l.noteName))}">
         <div class="lookup-card-svg">${svg}</div>
@@ -2055,7 +2055,7 @@ function renderMapScreen() {
         ${connector}
         <div class="map-node ${stateCls}" data-action="open-imported-song" data-imported-index="${i}">${inner}</div>
         <div class="map-node-label">${escapeHtml(t(s.noteName))}</div>
-        <button class="btn-icon" data-action="delete-imported-song" data-imported-index="${i}" title="Delete imported song" style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--text-danger);margin-top:2px">✕ Delete</button>
+        <button class="btn-icon" data-action="delete-imported-song" data-imported-index="${i}" title="Delete imported song" style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--error);margin-top:2px">✕ Delete</button>
       </div>`;
   }).join('');
 
@@ -2525,7 +2525,7 @@ function renderCompletePhase(inst, lesson) {
       return `
         <div class="review-note-row">
           <span class="review-note-name">${escapeHtml(t(note.noteName))}</span>
-          <span class="review-note-badge" style="background:${color}22;color:${color}">${getMasteryLabel(level)}</span>
+          <span class="review-note-badge" style="background:color-mix(in srgb, ${color} 18%, transparent);color:${color}">${getMasteryLabel(level)}</span>
         </div>`;
     }).join('');
 
@@ -2560,7 +2560,7 @@ function renderCompletePhase(inst, lesson) {
       <div class="complete-xp">+${xp} XP</div>
       <div class="complete-title">${alreadyDone ? t('Review complete!') : t('Lesson complete!')}</div>
       <div class="complete-sub">${t(messages[masteryLevel])}</div>
-      <div style="margin-top:8px;padding:6px 14px;border-radius:20px;background:${masteryColor}22;color:${masteryColor};font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em">${getMasteryLabel(masteryLevel)} — ${mastery} ${t('correct')}</div>
+      <div style="margin-top:8px;padding:6px 14px;border-radius:20px;background:color-mix(in srgb, ${masteryColor} 18%, transparent);color:${masteryColor};font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em">${getMasteryLabel(masteryLevel)} — ${mastery} ${t('correct')}</div>
       ${_recHtml}
       <div class="gap-lg"></div>
       <button class="btn btn-primary btn-wide" data-action="finish-lesson">Continue</button>
@@ -2923,7 +2923,7 @@ function setGateStatus(msg, kind) {
   const status = document.getElementById('play-status');
   if (!status) return;
   status.textContent = msg;
-  status.style.color = kind === 'ok' ? '#16a34a' : kind === 'warn' ? '#b45309' : '';
+  status.style.color = kind === 'ok' ? 'var(--success)' : kind === 'warn' ? 'var(--error)' : '';
 }
 
 function stopMicGate(restoreAudio = true) {
@@ -3210,8 +3210,8 @@ function runSongPlayback(inst, lesson) {
         if (g) {
           const ellipse = g.querySelector('ellipse');
           if (ellipse) {
-            ellipse.setAttribute('fill', '#FFD166');
-            ellipse.setAttribute('stroke', '#FFD166');
+            ellipse.setAttribute('fill', 'var(--gold)');
+            ellipse.setAttribute('stroke', 'var(--gold)');
           }
           // Scroll to keep current note visible (SVG g.offsetLeft is 0, use getBBox)
           const svg = container.querySelector('svg');
