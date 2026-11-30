@@ -1645,6 +1645,14 @@ function renderSettingsScreen() {
       </div>
       <div class="settings-body">
         <div class="settings-section">
+          <label class="settings-label">${t('Language')}</label>
+          <div class="settings-row" style="flex-wrap:wrap;gap:8px">
+            <button class="btn btn-secondary" data-action="set-lang" data-lang="en">English (Canada)</button>
+            <button class="btn btn-secondary" data-action="set-lang" data-lang="pt">Português (Brasil)</button>
+            <button class="btn btn-secondary" data-action="set-lang" data-lang="fr">Français (Canada)</button>
+          </div>
+        </div>
+        <div class="settings-section">
           <label class="settings-label">${t('Student name')}</label>
           <div class="settings-row">
             <input type="text" id="settings-name-input" class="settings-input" value="${escapeHtml(name)}" maxlength="50" autocomplete="off" />
@@ -4010,6 +4018,11 @@ function handleAction(action, el) {
       break;
 
     // ── Settings ──────────────────────────────────────────────────────
+    case 'set-lang': {
+      setLang(el.dataset.lang);
+      render();
+      break;
+    }
     case 'toggle-language': {
       const cur = getLang();
       const next = cur === 'en' ? 'pt' : cur === 'pt' ? 'fr' : 'en';
