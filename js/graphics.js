@@ -130,7 +130,7 @@ const Graphics = (() => {
   const CLEF_MELODY_SCALE = 0.8;
 
   // ── STAFF NOTATION ──────────────────────────────────────────────────────
-  function staffSVG({ pos, accidental = null, clef = 'treble', accentColor = 'var(--accent-warm)', width = 130 }) {
+  function staffSVG({ pos, accidental = null, clef = 'treble', accentColor = 'var(--accent-warm)', width = 130, showClef = true }) {
     const noteX = (STAFF_LEFT_X + STAFF_RIGHT_X) / 2 + 8;
     const noteY = yForPos(pos);
     const stemUp = pos <= 4;
@@ -146,10 +146,14 @@ const Graphics = (() => {
     }
 
     // Clef glyph (G clef for treble; simplified bass clef dots+curve otherwise)
-    if (clef === 'treble') {
-      svg += `<text x="${STAFF_LEFT_X - 14}" y="${STAFF_BOTTOM_Y + 8}" font-size="130" font-family="Georgia, 'Apple Symbols', serif" fill="${lineColor}">&#119070;</text>`;
-    } else {
-      svg += `<text x="${STAFF_LEFT_X - 10}" y="${yForPos(3) + 10}" font-size="80" font-family="Georgia, 'Apple Symbols', serif" fill="${lineColor}">&#119074;</text>`;
+    // Song screens already show a full melody score with a clef, so the small
+    // "on the staff" snippet omits it to avoid a duplicated clef.
+    if (showClef) {
+      if (clef === 'treble') {
+        svg += `<text x="${STAFF_LEFT_X - 14}" y="${STAFF_BOTTOM_Y + 8}" font-size="130" font-family="Georgia, 'Apple Symbols', serif" fill="${lineColor}">&#119070;</text>`;
+      } else {
+        svg += `<text x="${STAFF_LEFT_X - 10}" y="${yForPos(3) + 10}" font-size="80" font-family="Georgia, 'Apple Symbols', serif" fill="${lineColor}">&#119074;</text>`;
+      }
     }
 
     // Ledger lines

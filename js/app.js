@@ -2303,7 +2303,7 @@ function renderSongPresentPhase(inst, lesson) {
   const playback = APP.songPlayback || { active: false, finished: false };
 
   const fingeringSvg = Graphics.fingeringSVG(inst.fingeringType, note.fingeringState, inst.accentColor, 84, inst.splitHoles || [], note.splitHoleState || {});
-  const staffSvg = Graphics.staffSVG({ pos: note.staffStep, accidental: note.accidental, clef: inst.clef, accentColor: inst.accentColor, width: 96 });
+  const staffSvg = Graphics.staffSVG({ pos: note.staffStep, accidental: note.accidental, clef: inst.clef, accentColor: inst.accentColor, width: 96, showClef: false });
 
   const melodyNotes = [];
   let highlightIndex = -1;
