@@ -661,8 +661,21 @@ const Graphics = (() => {
   }
 
   // ── INSTRUMENT ICON SET (home screen) ───────────────────────────────────
-  // Consistent line-icon language: currentColor stroke, 64x64 viewBox.
+  // The recorder family ships as realistic illustrations in separate SVG files.
+  // They are embedded with <image> so this function keeps returning an <svg>
+  // string (callers and tests rely on that contract). Other instruments keep
+  // the original currentColor line-icon language in the switch below.
+  const FILE_ICONS = {
+    'soprano-recorder': 'icons/soprano-recorder.svg',
+    'alto-recorder':    'icons/alto-recorder.svg',
+    'tenor-recorder':   'icons/tenor-recorder.svg',
+    'bass-recorder':    'icons/bass-recorder.svg',
+  };
   function instrumentIconSVG(id, size = 56) {
+    const file = FILE_ICONS[id];
+    if (file) {
+      return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><image href="${file}" xlink:href="${file}" x="0" y="0" width="64" height="64"/></svg>`;
+    }
     const s = (inner) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 
     switch (id) {

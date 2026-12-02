@@ -1,4 +1,4 @@
-const CACHE = 'preludio-recorder-v79';
+const CACHE = 'preludio-recorder-v80';
 const FILES = [
   './',
   './index.html',
@@ -19,6 +19,10 @@ const FILES = [
   './js/curriculum.js',
   './js/graphics.js',
   './js/i18n.js',
+  './icons/soprano-recorder.svg',
+  './icons/alto-recorder.svg',
+  './icons/tenor-recorder.svg',
+  './icons/bass-recorder.svg',
 ];
 
 self.addEventListener('install', e => {
