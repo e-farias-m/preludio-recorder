@@ -1608,7 +1608,7 @@ function renderSelectScreen() {
       ${renderInstrumentGrid()}`;
   } else {
     headline = studentName ? tFill('Ready, {name}?', { name: escapeHtml(studentName) }) : t('Ready to play?');
-    sub = `${t("You're set up on")} ${t(savedInst.shortName)}. ${t('Pick up where you left off.')}`;
+    sub = '';
     instrumentArea = renderFocusCard(savedInst);
   }
 
