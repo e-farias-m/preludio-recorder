@@ -19,10 +19,10 @@ const FILES = [
   './js/curriculum.js',
   './js/graphics.js',
   './js/i18n.js',
-  './icons/soprano-recorder.svg',
-  './icons/alto-recorder.svg',
-  './icons/tenor-recorder.svg',
-  './icons/bass-recorder.svg',
+  './icons/soprano-recorder.png',
+  './icons/alto-recorder.png',
+  './icons/tenor-recorder.png',
+  './icons/bass-recorder.png',
 ];
 
 self.addEventListener('install', e => {

@@ -661,15 +661,15 @@ const Graphics = (() => {
   }
 
   // ── INSTRUMENT ICON SET (home screen) ───────────────────────────────────
-  // The recorder family ships as realistic illustrations in separate SVG files.
+  // The recorder family ships as realistic illustrations in separate PNG files.
   // They are embedded with <image> so this function keeps returning an <svg>
   // string (callers and tests rely on that contract). Other instruments keep
   // the original currentColor line-icon language in the switch below.
   const FILE_ICONS = {
-    'soprano-recorder': 'icons/soprano-recorder.svg',
-    'alto-recorder':    'icons/alto-recorder.svg',
-    'tenor-recorder':   'icons/tenor-recorder.svg',
-    'bass-recorder':    'icons/bass-recorder.svg',
+    'soprano-recorder': 'icons/soprano-recorder.png',
+    'alto-recorder':    'icons/alto-recorder.png',
+    'tenor-recorder':   'icons/tenor-recorder.png',
+    'bass-recorder':    'icons/bass-recorder.png',
   };
   function instrumentIconSVG(id, size = 56) {
     const file = FILE_ICONS[id];
