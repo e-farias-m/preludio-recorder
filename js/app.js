@@ -66,7 +66,7 @@ const APP = {
   recordingUrl: null,
 };
 
-const VERSION = '2.2.4';
+const VERSION = '2.3.1';
 const STORAGE_KEY = 'preludioRecorderProgress';
 const NAME_KEY = 'preludioRecorderName';
 const INSTRUMENT_KEY = 'preludioRecorderInstrument';
