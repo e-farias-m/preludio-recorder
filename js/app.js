@@ -1627,8 +1627,8 @@ function renderSelectScreen() {
         <button class="icon-btn labeled" data-action="open-settings" aria-label="${t('Settings')}" title="${t('Settings')}">⚙<span class="icon-label">${t('Settings')}</span></button>
       </div>
       ${motivationHtml}
-      ${supportHtml}
       ${reportHtml}
+      ${supportHtml}
       ${songsHtml}
       ${instrumentArea}
       ${badgesHtml}
