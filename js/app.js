@@ -1578,6 +1578,10 @@ function renderSongLibraryScreen(inst) {
     </div>`;
 }
 
+function supportCardHtml() {
+  return `<a class="support-card" href="https://ko-fi.com/preludio" target="_blank" rel="noopener noreferrer"><span class="support-card-icon" aria-hidden="true">☕</span><span class="support-card-copy"><strong>${t('Support Preludio (optional)')}</strong><small>${t('Free to use. Tips are voluntary and grant no extra rights.')}</small></span><span class="support-card-arrow" aria-hidden="true">›</span></a>`;
+}
+
 function renderSelectScreen() {
   const savedId = getSavedInstrument();
   const savedInst = savedId && CURRICULUM[savedId] && CURRICULUM[savedId].available
@@ -1588,7 +1592,7 @@ function renderSelectScreen() {
   const studentName = getStudentName();
   const motivationHtml = studentName ? renderStudentCard(studentName) : '';
   const badgesHtml = studentName ? renderBadgeShelf() : '';
-  const supportHtml = `<a class="support-card" href="https://ko-fi.com/preludio" target="_blank" rel="noopener noreferrer"><span class="support-card-icon" aria-hidden="true">☕</span><span class="support-card-copy"><strong>${t('Support Preludio (optional)')}</strong><small>${t('Free to use. Tips are voluntary and grant no extra rights.')}</small></span><span class="support-card-arrow" aria-hidden="true">›</span></a>`;
+  const supportHtml = supportCardHtml();
   const reportHtml = studentName
     ? `<button class="btn btn-secondary report-open" data-action="open-report">\u{1F4CB} ${t('Progress report')}</button>`
     : '';
@@ -2040,6 +2044,7 @@ function renderMapScreen() {
   const bestLine = practiceReady && (bestSight || bestFinger)
     ? `<div class="practice-banner-best">${tFill('Best: {sight} names · {finger} fingerings', { sight: bestSight, finger: bestFinger })}</div>`
     : '';
+  const supportHtml = supportCardHtml();
 
   const nodes = inst.lessons.map((lesson, i) => {
     if (lesson.libraryOnly) return '';
@@ -2152,6 +2157,7 @@ function renderMapScreen() {
         <div class="stat-card"><div class="stat-value">${getTotalXp()}</div><div class="stat-label">${t('XP')}</div></div>
         <div class="stat-card"><div class="stat-value">${getCurrentStreak()}</div><div class="stat-label">${t('Day streak')}</div></div>
       </div>
+      ${supportHtml}
       <div class="map-body">
         <button class="report-open" data-action="open-report">📋 ${t('Progress report')}</button>
         <button class="report-open" data-action="open-song-library">♫ ${t('Try a song')}</button>
